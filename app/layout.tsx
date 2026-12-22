@@ -3,9 +3,11 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmartWhatsAppButton from "@/components/SmartWhatsAppButton";
-import MarketingScripts from "@/components/MarketingScripts";
+import ConsentGatedScripts from "@/components/ConsentGatedScripts";
+import CookieConsent from "@/components/CookieConsent";
 import { getLayoutBrands } from "@/lib/api/layoutBrands";
 import { getMarketingScripts } from "@/lib/api/marketingScripts";
+import { CONSENT_BOOTSTRAP_SCRIPT } from "@/lib/consentBootstrap";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -49,8 +51,8 @@ export default async function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
-        {/* Scripts de marketing inyectados en <head> (GTM, GA4, Ads, Meta Pixel, etc.) */}
-        <MarketingScripts scripts={marketingScripts} placement="head" />
+        {/* Google Consent Mode v2 y bloqueo de Meta antes de cualquier script de marketing */}
+        <script id="consent-bootstrap" dangerouslySetInnerHTML={{ __html: CONSENT_BOOTSTRAP_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -82,16 +84,15 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-white text-gray-900`}
         suppressHydrationWarning
       >
-        {/* Scripts de inicio de <body> (ej. GTM noscript fallback o custom body_start) */}
-        <MarketingScripts scripts={marketingScripts} placement="body_start" />
-        
         <Navbar layoutBrands={layoutBrands} />
         {children}
         <SmartWhatsAppButton />
         <Footer />
 
-        {/* Scripts de cierre de <body> (Hotjar, Clarity, custom body_end) */}
-        <MarketingScripts scripts={marketingScripts} placement="body_end" />
+        <CookieConsent />
+        {/* Scripts de marketing (GTM, GA4, Ads, Meta Pixel, etc.): solo se cargan
+            después de que el visitante acepta en el aviso de cookies (Ley 21.719). */}
+        <ConsentGatedScripts scripts={marketingScripts} />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import CookieSettingsLink from '@/components/CookieSettingsLink';
 import { Facebook, Instagram, Linkedin, MapPin, Phone, Mail, ArrowRight } from 'lucide-react';
 
 export default function Footer() {
@@ -110,6 +111,7 @@ export default function Footer() {
                     <div className="flex flex-wrap gap-4 md:gap-8 justify-center text-xs font-medium order-2 md:order-3">
                         <a href="https://compliance.automotrizcarmona.cl/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-carmona-gold"></span> Compliance y Denuncias</a>
                         <Link href="/legal" className="hover:text-white transition-colors flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-gray-700"></span> Términos y Condiciones</Link>
+                        <CookieSettingsLink className="hover:text-white transition-colors flex items-center gap-1.5" />
                     </div>
                 </div>
             </div>
