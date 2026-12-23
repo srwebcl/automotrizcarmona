@@ -9,6 +9,18 @@ import { ChevronRight, ChevronLeft } from 'lucide-react';
 
 const CDN_BASE = 'https://pub-5f17f36d654d46e6a6a748a95586b21f.r2.dev/home';
 
+// Imagen de la diapositiva móvil (caja cuadrada). La imagen se muestra completa
+// (object-contain) sobre un fondo difuminado de sí misma: si es cuadrada llena la
+// caja igual que antes; si es horizontal no se recorta.
+function MobileSlideImage({ src, alt, isFirst }: { src: string; alt: string; isFirst: boolean }) {
+    return (
+        <>
+            <Image src={src} alt="" aria-hidden fill sizes="(max-width: 768px) 100vw, 1vw" className="object-cover scale-110 blur-2xl" />
+            <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 1vw" className="object-contain" priority={isFirst} fetchPriority={isFirst ? 'high' : 'auto'} />
+        </>
+    );
+}
+
 // Banners from R2 for Web (Desktop)
 const DESKTOP_SLIDES = [
     {
@@ -162,7 +174,7 @@ export default function Hero({ banners, layoutBrands }: HeroProps) {
                             <div key={slide.id} className="relative flex-[0_0_100%] min-w-0 aspect-square">
                                 {slide.link ? (
                                     <Link href={slide.link} className="block w-full h-full cursor-pointer relative">
-                                        <Image src={slide.image} alt={slide.title} fill sizes="(max-width: 768px) 100vw, 1vw" className="object-cover" priority={slide.id === mobileSlides[0]?.id} fetchPriority={slide.id === mobileSlides[0]?.id ? 'high' : 'auto'} />
+                                        <MobileSlideImage src={slide.image} alt={slide.title} isFirst={slide.id === mobileSlides[0]?.id} />
                                         {slide.show_text && (
                                             <div className="absolute inset-x-0 bottom-0 top-1/2 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-6 md:p-10 pointer-events-none z-10 w-full h-full">
                                                 <h2 className="text-3xl font-bold text-white mb-2 max-w-lg leading-tight">{slide.title}</h2>
@@ -177,7 +189,7 @@ export default function Hero({ banners, layoutBrands }: HeroProps) {
                                     </Link>
                                 ) : (
                                     <>
-                                        <Image src={slide.image} alt={slide.title} fill sizes="(max-width: 768px) 100vw, 1vw" className="object-cover" priority={slide.id === mobileSlides[0]?.id} fetchPriority={slide.id === mobileSlides[0]?.id ? 'high' : 'auto'} />
+                                        <MobileSlideImage src={slide.image} alt={slide.title} isFirst={slide.id === mobileSlides[0]?.id} />
                                         {slide.show_text && (
                                             <div className="absolute inset-x-0 bottom-0 top-1/2 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-6 md:p-10 pointer-events-none z-10 w-full h-full">
                                                 <h2 className="text-3xl font-bold text-white mb-2 max-w-lg leading-tight">{slide.title}</h2>
